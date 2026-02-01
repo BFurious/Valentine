@@ -1,95 +1,725 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Valentines Day</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    .gradient-background {
-      background: rgb(255, 208, 229);
-      background: linear-gradient(180deg, rgba(255, 208, 229, 1) 0%, rgba(255, 232, 242, 1) 36%, rgba(255, 255, 255, 1) 100%);
-    }
-
-    .bounce2 {
-      animation: bounce2 2s ease infinite;
-    }
-
-    @keyframes bounce2 {
-      0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Special For You 💌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --rose-deep: #b76e79;
+        --rose-soft: #e8b4bc;
+        --rose-pale: #f5e6e8;
+        --cream: #fdf8f6;
+        --gold: #c9a962;
+        --text-soft: #5c4a4d;
       }
-      40% {
-        transform: translateY(-20px);
-      }
-      60% {
-        transform: translateY(-10px);
-      }
-    }
-  </style>
-</head>
-<body class="gradient-background">
-  <div class="flex items-center justify-center h-screen">
-    <div class="flex flex-col items-center p-4">
-      <img id="imageDisplay" src="./images/image1.gif" alt="Cute kitten with flowers" class="rounded-md h-[300px]" style="object-fit: cover;" />
-      <h2 id="valentineQuestion" class="text-4xl font-bold italic text-[#bd1e59] my-4">Will you be my Valentine?</h2>
-      <div class="flex gap-4 pt-[20px] items-center" id="responseButtons">
-        <button id="yesButton"
-          class="bounce2 inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium disabled:pointer-events-none disabled:opacity-50 hover:bg-green-400 min-h-12 min-w-[75px] px-4 py-2 bg-green-500 text-white transition">
-          Yes
-        </button>
-        <button id="noButton"
-          class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-[20px] font-medium transition disabled:pointer-events-none disabled:opacity-50 hover:bg-red-700 h-12 min-w-[75px] w-auto px-4 py-2 bg-red-500 text-white">
-          No
-        </button>
-      </div>
-    </div>
-  </div>
 
-  <script type="module">
-    import confetti from 'https://cdn.skypack.dev/canvas-confetti';
-    const yesButton = document.getElementById('yesButton');
-    const noButton = document.getElementById('noButton');
-    const imageDisplay = document.getElementById('imageDisplay');
-    const valentineQuestion = document.getElementById('valentineQuestion');
-    const responseButtons = document.getElementById('responseButtons');
-  
-    let noClickCount = 0;
-    let buttonHeight = 48; // Starting height in pixels
-    let buttonWidth = 80;
-    let fontSize = 20; // Starting font size in pixels
-    const imagePaths = [
-      "./images/image1.gif",
-      "./images/image2.gif",
-      "./images/image3.gif",
-      "./images/image4.gif",
-      "./images/image5.gif",
-      "./images/image6.gif",
-      "./images/image7.gif"
-    ];
-  
-    noButton.addEventListener('click', function() {
-      if (noClickCount < 5) {
-        noClickCount++;
-        imageDisplay.src = imagePaths[noClickCount];
-        buttonHeight += 35; // Increase height by 5px on each click
-        buttonWidth += 35;
-        fontSize += 25; // Increase font size by 1px on each click
-        yesButton.style.height = `${buttonHeight}px`; // Update button height
-        yesButton.style.width = `${buttonWidth}px`;
-        yesButton.style.fontSize = `${fontSize}px`; // Update font size
-        if (noClickCount < 6) {
-          noButton.textContent = ["No", "Are you sure?", "Pookie please", "Don't do this to me :(", "You're breaking my heart", "I'm gonna cry..."][noClickCount];
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: var(--cream);
+        color: var(--text-soft);
+        overflow-x: hidden;
+      }
+
+      .font-elegant {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .gradient-romantic {
+        background: linear-gradient(
+          165deg,
+          #fdf8f6 0%,
+          #f5e6e8 35%,
+          #edd4d8 70%,
+          #e8b4bc 100%
+        );
+        min-height: 100vh;
+      }
+
+      /* Floating hearts background */
+      .hearts-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .heart-float {
+        position: absolute;
+        font-size: 1.2rem;
+        opacity: 0.15;
+        animation: float-heart 8s ease-in-out infinite;
+      }
+      .heart-float:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .heart-float:nth-child(2) {
+        left: 25%;
+        animation-delay: 1.5s;
+      }
+      .heart-float:nth-child(3) {
+        left: 40%;
+        animation-delay: 3s;
+      }
+      .heart-float:nth-child(4) {
+        left: 60%;
+        animation-delay: 2s;
+      }
+      .heart-float:nth-child(5) {
+        left: 75%;
+        animation-delay: 4s;
+      }
+      .heart-float:nth-child(6) {
+        left: 90%;
+        animation-delay: 1s;
+      }
+      @keyframes float-heart {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.15;
+        }
+        90% {
+          opacity: 0.08;
+        }
+        100% {
+          transform: translateY(-20vh) rotate(15deg);
+          opacity: 0;
         }
       }
-    });
-  
-    yesButton.addEventListener('click', () => {
-      imageDisplay.src = './images/image7.gif'; // Change to image7.gif
-      valentineQuestion.textContent = "Yayyy!! :3"; // Change the question text
-      responseButtons.style.display = 'none'; // Hide both buttons
-      confetti(); // Trigger confetti animation
-    });
-  </script>  
-</body>
+
+      /* Screen: full viewport, centered */
+      .screen {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        transition: opacity 0.6s ease;
+      }
+      .screen.hidden {
+        display: none;
+        opacity: 0;
+      }
+      .screen.visible {
+        animation: fadeIn 0.8s ease forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Envelope / open message */
+      .envelope-btn {
+        background: linear-gradient(
+          135deg,
+          var(--rose-soft) 0%,
+          var(--rose-deep) 100%
+        );
+        color: white;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(183, 110, 121, 0.35);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .envelope-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(183, 110, 121, 0.4);
+      }
+
+      /* Letter card */
+      .letter-card {
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 16px;
+        padding: 2rem 2.5rem;
+        box-shadow: 0 20px 60px rgba(183, 110, 121, 0.2);
+        border: 1px solid rgba(232, 180, 188, 0.5);
+      }
+      .letter-card p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        margin-bottom: 1rem;
+      }
+      .letter-card .signature {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--rose-deep);
+        margin-top: 1.5rem;
+      }
+
+      /* Main ask */
+      .ask-image {
+        width: 100%;
+        max-width: 280px;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 16px 48px rgba(183, 110, 121, 0.25);
+      }
+      .ask-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        font-weight: 600;
+        color: var(--rose-deep);
+        margin: 1.5rem 0 0.5rem;
+        line-height: 1.3;
+      }
+      .ask-sub {
+        font-size: 0.95rem;
+        color: var(--text-soft);
+        opacity: 0.9;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-yes {
+        background: linear-gradient(135deg, #7cb87c 0%, #5a9a5a 100%);
+        color: white;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+        padding: 0.9rem 2.2rem;
+        border: none;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(92, 160, 92, 0.4);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        animation: gentle-pulse 2.5s ease-in-out infinite;
+      }
+      .btn-yes:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 28px rgba(92, 160, 92, 0.5);
+      }
+      @keyframes gentle-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .btn-no {
+        background: transparent;
+        color: var(--text-soft);
+        font-size: 0.95rem;
+        padding: 0.6rem 1.2rem;
+        border: none;
+        cursor: pointer;
+        opacity: 0.85;
+        transition: opacity 0.2s ease;
+      }
+      .btn-no:hover {
+        opacity: 1;
+      }
+
+      /* Yes celebration */
+      .celebration-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 6vw, 3rem);
+        font-weight: 600;
+        color: var(--rose-deep);
+        margin-bottom: 0.5rem;
+      }
+      .celebration-sub {
+        font-size: 1.1rem;
+        color: var(--text-soft);
+        margin-bottom: 2rem;
+      }
+
+      /* No path - respectful */
+      .no-screen .letter-card {
+        max-width: 380px;
+      }
+
+      /* Language switcher */
+      .lang-switcher {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 10;
+        display: flex;
+        gap: 0.25rem;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0.35rem 0.5rem;
+        border-radius: 9999px;
+        box-shadow: 0 4px 12px rgba(183, 110, 121, 0.2);
+        border: 1px solid rgba(232, 180, 188, 0.4);
+      }
+      .lang-btn {
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 0.4rem 0.75rem;
+        border: none;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--text-soft);
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .lang-btn:hover {
+        color: var(--rose-deep);
+      }
+      .lang-btn.active {
+        background: var(--rose-deep);
+        color: white;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="gradient-romantic">
+    <div class="lang-switcher" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="lang-en" data-lang="en">
+        EN
+      </button>
+      <button type="button" class="lang-btn" id="lang-ru" data-lang="ru">
+        RU
+      </button>
+    </div>
+    <div class="hearts-bg" aria-hidden="true">
+      <span class="heart-float">♥</span>
+      <span class="heart-float">♥</span>
+      <span class="heart-float">♥</span>
+      <span class="heart-float">♥</span>
+      <span class="heart-float">♥</span>
+      <span class="heart-float">♥</span>
+    </div>
+
+    <!-- Screen 1: Invitation -->
+    <section id="screen-invite" class="screen visible">
+      <p
+        class="font-elegant text-2xl text-[var(--rose-deep)] mb-2"
+        data-i18n="inviteTitle"
+      >
+        You have something waiting for you
+      </p>
+      <p
+        class="text-[var(--text-soft)] text-sm mb-8 opacity-90"
+        data-i18n="inviteSub"
+      >
+        Open when you're ready
+      </p>
+      <button
+        type="button"
+        class="envelope-btn"
+        id="btn-open"
+        data-i18n="btnOpen"
+      >
+        Open message 💌
+      </button>
+    </section>
+
+    <!-- Screen 2: Letter -->
+    <section id="screen-letter" class="screen hidden">
+      <div class="letter-card">
+        <p
+          class="font-elegant text-lg text-[var(--rose-deep)]"
+          data-i18n="letterHi"
+        >
+          Hi there,
+        </p>
+        <p data-i18n="letterP1">
+          I didn’t want to say this in a boring text. So I made something a
+          little different — just for you.
+        </p>
+        <p data-i18n="letterP2">
+          You’re someone special. I really like spending time with you and I was
+          hoping...
+        </p>
+        <p class="signature" data-i18n="letterSignature">
+          Would you be my Valentine? ♡
+        </p>
+        <button
+          type="button"
+          class="envelope-btn mt-6 w-full"
+          id="btn-to-ask"
+          data-i18n="btnToAsk"
+        >
+          See the question →
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: The Ask -->
+    <section id="screen-ask" class="screen hidden">
+      <img
+        id="imageDisplay"
+        src="./images/image1.gif"
+        alt=""
+        class="ask-image"
+      />
+      <h1
+        id="valentineQuestion"
+        class="ask-title text-center"
+        data-i18n="askTitle"
+      >
+        Will you be my Valentine?
+      </h1>
+      <p id="askSub" class="ask-sub text-center" data-i18n="askSub">
+        Say yes? 😏
+      </p>
+      <div
+        class="flex flex-wrap items-center justify-center gap-4"
+        id="responseButtons"
+      >
+        <button type="button" id="yesButton" class="btn-yes" data-i18n="btnYes">
+          Yes, I’d love to
+        </button>
+        <button type="button" id="noButton" class="btn-no" data-i18n="btnNo">
+          Maybe another time
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 4: She said Yes -->
+    <section id="screen-yes" class="screen hidden">
+      <img id="yesImage" src="./images/image7.gif" alt="" class="ask-image" />
+      <h2 class="celebration-title text-center" data-i18n="yesTitle">
+        Thank you. 💕
+      </h2>
+      <p class="celebration-sub text-center" data-i18n="yesSub">
+        I’m so glad you said yes. Can’t wait to make it special.
+      </p>
+    </section>
+
+    <!-- Screen 5: She said No (respectful) -->
+    <section id="screen-no" class="screen hidden no-screen">
+      <div class="letter-card">
+        <p
+          class="font-elegant text-lg text-[var(--rose-deep)]"
+          data-i18n="noTitle"
+        >
+          That’s totally okay.
+        </p>
+        <p data-i18n="noP1">
+          Thanks for opening this and for being honest. I really appreciate you.
+        </p>
+        <p data-i18n="noP2">
+          No hard feelings — and I hope you have a lovely Valentine’s Day. You
+          deserve it.
+        </p>
+        <p class="signature" data-i18n="noSignature">Take care ♡</p>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var screenIds = ["invite", "letter", "ask", "yes", "no"];
+        var noClickCount = 0;
+        var yesSize = 1;
+        var currentLang = "en";
+        var translations = {
+          en: {
+            pageTitle: "Something Special For You 💌",
+            inviteTitle: "You have something waiting for you",
+            inviteSub: "Open when you're ready",
+            btnOpen: "Open message 💌",
+            letterHi: "Hi there,",
+            letterP1:
+              "I didn't want to say this in a boring text. So I made something a little different — just for you.",
+            letterP2:
+              "You're someone special. I really like spending time with you and I was hoping...",
+            letterSignature: "Would you be my Valentine? ♡",
+            btnToAsk: "See the question →",
+            askTitle: "Will you be my Valentine?",
+            askSub: "Say yes? 😏",
+            askSubMessages: [
+              "Say yes? 😏",
+              "Are you sure? 🥺",
+              "You're making me sad...",
+              "Please? 💔",
+              "Okay... I get it.",
+              "No pressure — thanks for looking anyway. I'm still glad you're here. 💛",
+            ],
+            btnYes: "Yes, I'd love to",
+            btnNo: "Maybe another time? 😏",
+            yesTitle: "Thank you. 💕",
+            yesSub: "I'm so glad you said yes. Can't wait to make it special.",
+            noTitle: "That's totally okay.",
+            noP1: "Thanks for opening this and for being honest. I really appreciate you.",
+            noP2: "No hard feelings — and I hope you have a lovely Valentine's Day. You deserve it.",
+            noSignature: "Take care ♡",
+            noMessages: [
+              "Maybe another time? 😏",
+              "Are you sure? 🥺",
+              "You're breaking my heart a little...",
+              "Please say yes? 💔",
+              "Okay... I understand.",
+              "No pressure — thanks for looking anyway 💛",
+            ],
+          },
+          ru: {
+            pageTitle: "Что-то особенное для тебя 💌",
+            inviteTitle: "Тебе кое-что приготовили",
+            inviteSub: "Открой, когда будешь готова",
+            btnOpen: "Открыть сообщение 💌",
+            letterHi: "Привет,",
+            letterP1:
+              "Я не хотел говорить это в скучной смске. Поэтому сделал кое-что другое — только для тебя.",
+            letterP2:
+              "Ты особенная. Мне правда нравится проводить с тобой время, и я надеялся...",
+            letterSignature: "Будь моей валентинкой? ♡",
+            btnToAsk: "К вопросу →",
+            askTitle: "Будь моей валентинкой?",
+            askSub: "Скажи да? 😏",
+            askSubMessages: [
+              "Скажи да? 😏",
+              "Ты уверена? 🥺",
+              "Ты меня огорчаешь...",
+              "Ну пожалуйста? 💔",
+              "Ладно... понимаю.",
+              "Без давления — спасибо, что заглянула. Всё равно рад, что ты здесь. 💛",
+            ],
+            btnYes: "Да, с радостью",
+            btnNo: "Может, в другой раз? 😏",
+            yesTitle: "Спасибо. 💕",
+            yesSub:
+              "Я так рад, что ты согласилась. Не могу дождаться, чтобы сделать этот день особенным.",
+            noTitle: "Всё в порядке.",
+            noP1: "Спасибо, что открыла это и была честной. Я тебя ценю.",
+            noP2: "Без обид — и надеюсь, у тебя будет прекрасный День святого Валентина. Ты этого заслуживаешь.",
+            noSignature: "Береги себя ♡",
+            noMessages: [
+              "Может, в другой раз? 😏",
+              "Ты уверена? 🥺",
+              "Ты немного разбиваешь мне сердце...",
+              "Скажи да? 💔",
+              "Ладно... понимаю.",
+              "Без давления — спасибо, что заглянула 💛",
+            ],
+          },
+        };
+
+        var imagePaths = [
+          "./images/image1.gif",
+          "./images/image2.gif",
+          "./images/image3.gif",
+          "./images/image4.gif",
+          "./images/image5.gif",
+          "./images/image6.gif",
+          "./images/image7.gif",
+        ];
+
+        function show(screenId) {
+          var i, el, target;
+          for (i = 0; i < screenIds.length; i++) {
+            el = document.getElementById("screen-" + screenIds[i]);
+            if (el) {
+              el.classList.add("hidden");
+              el.classList.remove("visible");
+            }
+          }
+          target = document.getElementById("screen-" + screenId);
+          if (target) {
+            target.classList.remove("hidden");
+            target.classList.add("visible");
+          }
+          if (screenId === "ask") {
+            el = document.getElementById("responseButtons");
+            if (el) el.style.display = "";
+          }
+        }
+
+        function fireConfetti() {
+          if (typeof window.confetti === "function") {
+            window.confetti({
+              particleCount: 120,
+              spread: 80,
+              origin: { y: 0.7 },
+            });
+            setTimeout(function () {
+              window.confetti({
+                particleCount: 80,
+                spread: 100,
+                origin: { y: 0.6 },
+              });
+            }, 300);
+            return;
+          }
+          var s = document.createElement("script");
+          s.src =
+            "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js";
+          s.onload = function () {
+            if (window.confetti) {
+              window.confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.7 },
+              });
+              setTimeout(function () {
+                window.confetti({
+                  particleCount: 80,
+                  spread: 100,
+                  origin: { y: 0.6 },
+                });
+              }, 300);
+            }
+          };
+          document.head.appendChild(s);
+        }
+
+        function applyLanguage(lang) {
+          if (lang !== "en" && lang !== "ru") lang = "en";
+          currentLang = lang;
+          try {
+            localStorage.setItem("valentine-lang", lang);
+          } catch (e) {}
+          var t = translations[lang];
+          if (!t) return;
+          document.title = t.pageTitle;
+          document.documentElement.lang = lang === "ru" ? "ru" : "en";
+          var nodes = document.querySelectorAll("[data-i18n]");
+          var i, el, key;
+          for (i = 0; i < nodes.length; i++) {
+            el = nodes[i];
+            key = el.getAttribute("data-i18n");
+            if (!key) continue;
+            if (key === "askSub" && t.askSubMessages) {
+              el.textContent =
+                t.askSubMessages[
+                  Math.min(noClickCount, t.askSubMessages.length - 1)
+                ];
+            } else if (t[key]) {
+              el.textContent = t[key];
+            }
+          }
+          var noBtn = document.getElementById("noButton");
+          if (noBtn) {
+            var askScreen = document.getElementById("screen-ask");
+            if (askScreen && !askScreen.classList.contains("hidden")) {
+              noBtn.textContent =
+                t.noMessages[Math.min(noClickCount, t.noMessages.length - 1)];
+            }
+          }
+          var langBtns = document.querySelectorAll(".lang-btn");
+          for (i = 0; i < langBtns.length; i++) {
+            langBtns[i].classList.remove("active");
+            if (langBtns[i].getAttribute("data-lang") === lang) {
+              langBtns[i].classList.add("active");
+            }
+          }
+        }
+
+        function run() {
+          var stored = "";
+          try {
+            stored = localStorage.getItem("valentine-lang") || "";
+          } catch (e) {}
+          currentLang = stored === "ru" || stored === "en" ? stored : "en";
+
+          show("invite");
+          applyLanguage(currentLang);
+
+          var btnOpen = document.getElementById("btn-open");
+          var btnToAsk = document.getElementById("btn-to-ask");
+          if (btnOpen)
+            btnOpen.onclick = function () {
+              show("letter");
+            };
+          if (btnToAsk)
+            btnToAsk.onclick = function () {
+              show("ask");
+            };
+
+          var langEn = document.getElementById("lang-en");
+          var langRu = document.getElementById("lang-ru");
+          if (langEn)
+            langEn.onclick = function () {
+              applyLanguage("en");
+            };
+          if (langRu)
+            langRu.onclick = function () {
+              applyLanguage("ru");
+            };
+
+          var yesButton = document.getElementById("yesButton");
+          var noButton = document.getElementById("noButton");
+          var imageDisplay = document.getElementById("imageDisplay");
+          var valentineQuestion = document.getElementById("valentineQuestion");
+          var responseButtons = document.getElementById("responseButtons");
+          var askSubEl = document.getElementById("askSub");
+
+          if (noButton) {
+            noButton.onclick = function () {
+              if (noClickCount < 5) {
+                noClickCount++;
+                if (imageDisplay)
+                  imageDisplay.src =
+                    imagePaths[Math.min(noClickCount, imagePaths.length - 1)];
+                var t = translations[currentLang];
+                if (t) {
+                  noButton.textContent = t.noMessages[noClickCount];
+                  if (askSubEl && t.askSubMessages)
+                    askSubEl.textContent =
+                      t.askSubMessages[
+                        Math.min(noClickCount, t.askSubMessages.length - 1)
+                      ];
+                }
+                yesSize += 0.08;
+                if (yesButton)
+                  yesButton.style.transform = "scale(" + yesSize + ")";
+              } else {
+                show("no");
+              }
+            };
+          }
+
+          if (yesButton) {
+            yesButton.onclick = function () {
+              if (imageDisplay) imageDisplay.src = "./images/image7.gif";
+              if (valentineQuestion && translations[currentLang])
+                valentineQuestion.textContent =
+                  translations[currentLang].yesTitle;
+              if (responseButtons) responseButtons.style.display = "none";
+              fireConfetti();
+              setTimeout(function () {
+                show("yes");
+              }, 800);
+            };
+          }
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", run);
+        } else {
+          run();
+        }
+      })();
+    </script>
+  </body>
 </html>
